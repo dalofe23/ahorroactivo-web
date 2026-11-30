@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de interés compuesto con aportaciones</title>
+<meta name="description" content="Calcula cuánto puede crecer tu ahorro con aportaciones mensuales, comisiones e inflación. Escenarios hipotéticos, sin promesas de rentabilidad.">
+<link rel="canonical" href="https://www.ahorroactivo.es/herramientas/calculadora-de-interes-compuesto.html">
+<meta property="og:url" content="https://www.ahorroactivo.es/herramientas/calculadora-de-interes-compuesto.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Calculadora de interés compuesto con aportaciones">
+<meta property="og:description" content="Calcula cuánto puede crecer tu ahorro con aportaciones mensuales, comisiones e inflación. Escenarios hipotéticos, sin promesas de rentabilidad.">
+<meta property="og:image" content="https://www.ahorroactivo.es/assets/img/og-ahorro-activo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Ahorro Activo">
+<meta property="og:locale" content="es_ES">
+<meta name="theme-color" content="#1a237e">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9286321272435155" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculadora de interés compuesto con aportaciones mensuales", "url": "https://www.ahorroactivo.es/herramientas/calculadora-de-interes-compuesto.html", "inLanguage": "es", "publisher": {"@type": "Organization", "name": "Ahorro Activo"}}</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><div class="wrap bar"><a class="brand" href="../index.html" aria-label="Ahorro Activo, inicio"><span class="mark" aria-hidden="true">AA</span><span class="brand-text">Ahorro Activo<small>Educación financiera</small></span></a><nav aria-label="Principal"><a href="../index.html#ahorro">Ahorro</a><a href="../index.html#inversion">Inversión</a><a href="../index.html#energia">Energía</a><a href="../index.html#autonomos">Autónomos</a><a href="../herramientas/index.html">Herramientas</a><a href="../p/quienes-somos-ahorro-activo.html">Quiénes somos</a></nav></div></header>
+<main id="contenido" class="wrap">
+<nav class="crumbs" aria-label="Ruta"><a href="../index.html">Inicio</a> <span aria-hidden="true">›</span> <a href="index.html">Herramientas</a></nav>
+<article class="post">
+<div style="color: #333333; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.7; margin: auto; max-width: 800px; padding: 16px;">
+    <h1 style="color: #1a237e; font-size: 32px; font-weight: 800; line-height: 1.2; margin: 0 0 18px;">Calculadora de interés compuesto con aportaciones mensuales</h1>
+    <p style="font-size: 16px; margin: 0 0 16px;">Pon lo que tienes ahorrado, lo que podrías aportar cada mes, una rentabilidad anual hipotética y el número de años. La calculadora te dice cuánto habrías aportado tú, cuánto vendría del interés compuesto y cuánto se queda por el camino en comisiones. Si añades la inflación, también verás lo que valdría ese dinero en euros de hoy.</p>
+    <p style="font-size: 16px; margin: 0 0 16px;">Es una herramienta para comparar escenarios, no una previsión. Ningún producto con riesgo garantiza una rentabilidad fija, y en la realidad hay años buenos, malos y negativos. Todo se calcula en tu navegador: lo que escribes no se envía ni se guarda.</p>
+<form class="calc" onsubmit="return false" aria-label="Calculadora de interés compuesto"><div class="fld"><label for="cap">Capital inicial (€)</label><input id="cap" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><small>Lo que ya tienes para empezar. Puede ser 0</small></div><div class="fld"><label for="apo">Aportación mensual (€)</label><input id="apo" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="fld"><label for="ren">Rentabilidad anual hipotética (%)</label><input id="ren" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej.: 4"><small>Prueba varias, también prudentes. Admite decimales: 3,5</small></div><div class="fld"><label for="anos">Años</label><input id="anos" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 20"><small>Entre 1 y 60</small></div><div class="fld"><label for="com">Comisiones anuales (%)</label><input id="com" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><small>Opcional. Se restan de la rentabilidad cada año</small></div><div class="fld"><label for="inf">Inflación media anual (%)</label><input id="inf" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><small>Opcional. Sirve para expresar el resultado en euros de hoy</small></div><button type="button" id="go3" class="btn">Calcular</button><div id="res3" class="res" role="status" aria-live="polite"></div></form><script>
+function n(id){var v=document.getElementById(id).value.replace(/\s|\u20ac|%/g,'');if(v.indexOf(',')>-1){v=v.replace(/\./g,'').replace(',','.')}else if(/^\d{1,3}(\.\d{3})+$/.test(v)){v=v.replace(/\./g,'')}var x=parseFloat(v);return isNaN(x)||x<0?0:x}
+function eur(x){return Math.round(x).toLocaleString('es-ES')+'\u00a0\u20ac'}
+function fv(c,a,r,m){var i=r/100/12;if(i===0)return c+a*m;var f=Math.pow(1+i,m);return c*f+a*(f-1)/i}
+document.getElementById('go3').onclick=function(){
+var c=n('cap'),a=n('apo'),r=n('ren'),y=Math.round(n('anos')),k=n('com'),inf=n('inf'),out=document.getElementById('res3');
+if(c<=0&&a<=0){out.className='res';out.innerHTML='<p>Escribe un capital inicial, una aportaci\u00f3n mensual o las dos.</p>';return}
+if(y<1||y>60){out.className='res';out.innerHTML='<p>Indica un plazo entre 1 y 60 a\u00f1os.</p>';return}
+if(r>30){out.className='res warn';out.innerHTML='<p>Una rentabilidad anual de m\u00e1s del 30\u00a0% no es realista para un c\u00e1lculo a largo plazo. Prueba con cifras m\u00e1s prudentes.</p>';return}
+var m=y*12,neta=r-k,tot=fv(c,a,neta,m),sin=fv(c,a,r,m),apor=c+a*m,gan=tot-apor,coste=sin-tot;
+var h='<p class="big">'+eur(tot)+'</p><p>Es lo que tendr\u00edas dentro de '+y+' a\u00f1o'+(y>1?'s':'')+' si la rentabilidad neta fuera de un '+neta.toLocaleString('es-ES',{maximumFractionDigits:2})+'\u00a0% todos los a\u00f1os, algo que en la realidad no pasa.</p><ul>';
+h+='<li>Dinero que aportas t\u00fa: <strong>'+eur(apor)+'</strong></li>';
+h+='<li>'+(gan>=0?'Lo que a\u00f1ade el inter\u00e9s compuesto: <strong>'+eur(gan)+'</strong>':'P\u00e9rdida respecto a lo aportado: <strong>'+eur(-gan)+'</strong>')+'</li>';
+if(k>0)h+='<li>Lo que te cuestan las comisiones en ese plazo: <strong>'+eur(coste)+'</strong></li>';
+if(inf>0)h+='<li>En euros de hoy, con una inflaci\u00f3n del '+inf.toLocaleString('es-ES',{maximumFractionDigits:2})+'\u00a0%: <strong>'+eur(tot/Math.pow(1+inf/100,y))+'</strong></li>';
+h+='</ul>';
+var pasos=[];for(var t=5;t<y;t+=5)pasos.push(t);pasos.push(y);
+if(pasos.length>1){h+='<table style="border-collapse: collapse; margin-top: 14px; width: 100%; font-size: 15px;"><thead><tr><th scope="col" style="border-bottom: 2px solid #e0e0e0; padding: 6px; text-align: left;">A\u00f1o</th><th scope="col" style="border-bottom: 2px solid #e0e0e0; padding: 6px; text-align: right;">Aportado</th><th scope="col" style="border-bottom: 2px solid #e0e0e0; padding: 6px; text-align: right;">Total</th></tr></thead><tbody>';
+pasos.forEach(function(t){h+='<tr><td style="border-bottom: 1px solid #eeeeee; padding: 6px;">'+t+'</td><td style="border-bottom: 1px solid #eeeeee; padding: 6px; text-align: right;">'+eur(c+a*t*12)+'</td><td style="border-bottom: 1px solid #eeeeee; padding: 6px; text-align: right;">'+eur(fv(c,a,neta,t*12))+'</td></tr>'});
+h+='</tbody></table>'}
+out.className='res ok';out.innerHTML=h;
+};
+</script>
+    <h2 style="border-bottom: 2px solid #e8eaf6; color: #1a237e; font-size: 24px; padding-bottom: 6px;">Cómo hace la cuenta</h2>
+    <p style="font-size: 16px; margin: 0 0 16px;">Usa la misma fórmula que explico en la guía de <a href="https://www.ahorroactivo.es/2026/04/el-secreto-para-convertir-pequenos.html" style="color: #1a237e; font-weight: 600;">interés compuesto</a>. La rentabilidad anual, menos las comisiones, se reparte en doce meses y se aplica cada mes sobre todo lo acumulado. Las aportaciones se suman al final de cada mes. Es lo mismo que hace la función VF de una hoja de cálculo: con 100&nbsp;€ al mes, un 5&nbsp;% anual y 20 años, las dos dan unos 41.100&nbsp;€.</p>
+    <p style="font-size: 16px; margin: 0 0 16px;">La calculadora no tiene en cuenta los impuestos sobre las ganancias, que dependen del producto y de tu situación. Tampoco los años malos: supone que todos los años rinden lo mismo. Por eso el resultado sirve para comparar escenarios entre sí, no para saber cuánto vas a tener.</p>
+    <h2 style="border-bottom: 2px solid #e8eaf6; color: #1a237e; font-size: 24px; padding-bottom: 6px;">Un ejemplo para probar</h2>
+    <p style="font-size: 16px; margin: 0 0 16px;">Imagina a alguien que empieza con 2.000&nbsp;€ y aporta 150&nbsp;€ al mes durante 25 años. Con una rentabilidad hipotética del 5&nbsp;% y sin comisiones, la calculadora da unos 96.300&nbsp;€, de los que 47.000&nbsp;€ los ha puesto de su bolsillo. Si el producto cobra un 1,5&nbsp;% al año, el resultado baja a unos 76.600&nbsp;€: casi 20.000&nbsp;€ se quedan en comisiones. Las cifras son inventadas; cambia los datos y mira cómo se mueve el resultado.</p>
+    <h2 style="border-bottom: 2px solid #e8eaf6; color: #1a237e; font-size: 24px; padding-bottom: 6px;">Qué conviene tener antes de invertir</h2>
+    <ul style="padding-left: 22px;">
+        <li style="margin-bottom: 8px;">Un <a href="https://www.ahorroactivo.es/2026/10/fondo-de-emergencia.html" style="color: #1a237e; font-weight: 600;">fondo de emergencia</a>, para no tener que vender en mal momento si surge un imprevisto.</li>
+        <li style="margin-bottom: 8px;">Un <a href="https://www.ahorroactivo.es/herramientas/calculadora-de-presupuesto-mensual.html" style="color: #1a237e; font-weight: 600;">presupuesto</a> que aguante la aportación mensual sin apretarte.</li>
+        <li style="margin-bottom: 8px;">Ninguna deuda cara pendiente. Puedes comprobar cuánto pesan tus cuotas con la <a href="https://www.ahorroactivo.es/herramientas/calculadora-de-endeudamiento.html" style="color: #1a237e; font-weight: 600;">calculadora de endeudamiento</a>.</li>
+        <li style="margin-bottom: 8px;">Entender el producto, su riesgo y su coste. Si estás empezando, la guía de <a href="https://www.ahorroactivo.es/2026/04/como-empezar-invertir-en-etfs-con-1-en.html" style="color: #1a237e; font-weight: 600;">ETFs para empezar con poco dinero</a> explica qué mirar.</li>
+    </ul>
+    <h2 style="color: #1a237e; font-size: 22px; margin-top: 35px;">Preguntas frecuentes</h2>
+    <div style="background: #f1f3f4; border-radius: 8px; font-size: 15px; padding: 20px;">
+        <p style="margin: 0 0 12px;"><strong>¿Qué rentabilidad pongo?</strong> No hay una cifra correcta. Haz varias pruebas, por ejemplo con un 2, un 4 y un 6&nbsp;%, y fíjate sobre todo en el escenario prudente. Ninguna rentabilidad está garantizada en un producto con riesgo.</p>
+        <p style="margin: 0 0 12px;"><strong>¿Por qué importan tanto las comisiones?</strong> Porque se cobran todos los años sobre todo el dinero acumulado. Un punto de diferencia parece poco, pero en 20 o 30 años se nota mucho, como verás si pruebas a cambiar ese campo.</p>
+        <p style="margin: 0 0 12px;"><strong>¿Qué significa «en euros de hoy»?</strong> Es el resultado descontando la subida de precios. Si la inflación es del 2&nbsp;% al año, 10.000&nbsp;€ dentro de 20 años compran lo mismo que unos 6.700&nbsp;€ ahora.</p>
+        <p style="margin: 0;"><strong>¿La calculadora guarda mis datos?</strong> No. Todo se calcula en tu navegador y no se envía a ningún servidor.</p>
+    </div>
+    <h2 style="color: #1a237e; font-size: 22px; margin-top: 35px;">Fuentes y más información</h2>
+    <ul style="font-size: 15px; padding-left: 20px;">
+        <li><a href="https://www.cnmv.es/DocPortal/Publicaciones/Guias/Los_fondos_de_inversion.pdf" target="_blank" rel="noopener noreferrer" style="color: #1a237e; font-weight: 600;">CNMV: guía sobre los fondos de inversión</a>, con el efecto de las comisiones en la rentabilidad.</li>
+        <li><a href="https://www.finanzasparatodos.es/" target="_blank" rel="noopener noreferrer" style="color: #1a237e; font-weight: 600;">Finanzas para Todos</a>: portal de educación financiera del Banco de España y la CNMV.</li>
+    </ul>
+    <footer style="color: #666666; font-size: 13px; font-style: italic; line-height: 1.5; margin-top: 40px; text-align: center;">
+        Herramienta educativa: el resultado es una simulación con rentabilidad constante y no sustituye al asesoramiento financiero personalizado. Invertir conlleva riesgo de pérdida. Revisado el 30 de noviembre de 2026.
+    </footer>
+</div>
+</article>
+<section class="related"><h2>Sigue leyendo</h2><div class="grid"><a class="card" href="../2026/04/el-secreto-para-convertir-pequenos.html"><span class="tag">Inversión para empezar</span><h3>Interés compuesto: qué es y cómo calcular el efecto del tiempo con tus ahorros</h3><p>El interés compuesto es el efecto de ganar intereses sobre los intereses ya acumulados. Con el tiempo, la diferencia respecto al interés simple se hace grande…</p><span class="meta">Abril 2026</span></a>
+<a class="card" href="../2026/04/como-empezar-invertir-en-etfs-con-1-en.html"><span class="tag">Inversión para empezar</span><h3>ETFs para empezar a invertir con poco dinero: qué son, costes y riesgos</h3><p>Un ETF permite invertir en muchas empresas a la vez con una sola compra. Con algunos brokers puedes empezar con importes pequeños. Esta guía explica qué es…</p><span class="meta">Abril 2026</span></a>
+<a class="card" href="../2026/04/fondos-monetarios-en-espana.html"><span class="tag">Inversión para empezar</span><h3>Fondos monetarios: qué son, en qué se diferencian de un depósito y qué mirar</h3><p>Un fondo monetario es un tipo de fondo de inversión pensado para periodos cortos y poco riesgo. A veces se compara con un depósito, pero son productos…</p><span class="meta">Abril 2026</span></a>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="foot-grid"><div><strong class="foot-title">Ahorro Activo</strong><p>Educación financiera en español, explicada con calma y con fuentes. Contenido informativo y educativo: no es asesoramiento financiero, fiscal ni legal.</p></div><div><strong class="foot-title">Información</strong><ul><li><a href="../p/quienes-somos-ahorro-activo.html">Quiénes somos</a></li><li><a href="../p/contacto.html">Contacto</a></li><li><a href="../p/aviso-legal.html">Aviso legal</a></li><li><a href="../p/privacy-policy.html">Política de privacidad</a></li></ul></div></div><p class="copy">© 2026 Ahorro Activo</p></div></footer>
+</body>
+</html>
